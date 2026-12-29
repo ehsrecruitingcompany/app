@@ -35,16 +35,23 @@
   main { width:100%; max-width: 460px; padding: 0 18px 28px; margin-top:-48px; }
   .card { background:#fff; border-radius:20px; box-shadow: 0 10px 30px rgba(20,40,30,.10); padding: 24px 22px; }
   .note { font-size:16.5px; line-height:1.55; margin:0 0 6px; }
-  .sig { margin: 14px 0 0; font-size:15px; color: var(--muted); }
+  .sig { margin: 14px 0 0; font-size:15px; color: var(--muted); line-height:1.4; }
   .sig strong { display:block; color: var(--ink); font-size:16px; }
   .status { display:none; margin: 18px 0 0; padding: 12px 14px; border-radius:12px; background:#eaf5ee; color: var(--green-dark); font-size:14.5px; text-align:center; }
   .status.show { display:block; }
   .stores { margin-top: 22px; }
   .stores h2 { font-size:13px; text-transform:uppercase; letter-spacing:1.2px; color: var(--muted); text-align:center; margin: 0 0 12px; font-weight:600; }
-  .badges { display:flex; gap:14px; justify-content:center; align-items:center; flex-wrap:wrap; }
-  .badges a { display:inline-block; line-height:0; }
-  .badges img.apple { height: 48px; }
-  .badges img.play { height: 70px; margin: -11px -10px; }
+  .badges { display:flex; gap:12px; justify-content:center; align-items:center; flex-wrap:nowrap; }
+  .badges a { display:inline-flex; align-items:center; justify-content:center; height:48px; line-height:0; }
+  .badges img { display:block; height:48px; width:auto; }
+  @media (max-width: 420px) {
+    .card { padding-left:16px; padding-right:16px; }
+    .badges { gap:8px; }
+    .badges a, .badges img { height:42px; }
+  }
+  @media (max-width: 340px) {
+    .badges a, .badges img { height:36px; }
+  }
   .qr { display:none; margin-top: 22px; text-align:center; border-top: 1px solid var(--silver); padding-top: 18px; }
   .qr img { width: 170px; height: 170px; image-rendering: pixelated; border: 6px solid #fff; outline: 1px solid var(--silver); border-radius: 10px; }
   .qr p { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
@@ -67,17 +74,17 @@
   <main>
     <section class="card">
       <p class="note">Hi there, it's Matthew. Thank you for being open to talking about what's next for you. We put this together so getting the EHS Recruiting app is easy. Take a look whenever you're ready, and know I'm here if you want to talk anything through.</p>
-      <p class="sig"><strong>Matthew Fried</strong>Hospitality Recruiter, EHS Recruiting Company</p>
+      <p class="sig"><strong>Matthew Fried</strong>Senior Recruiter and Training Manager, EHS Recruiting Company</p>
 
       <div class="status" id="status">Opening your app store&hellip; If nothing happens, tap a button below.</div>
       <div class="stores">
         <h2>Download the app</h2>
         <div class="badges">
           <a id="ios-link" href="https://apps.apple.com/us/app/ehs-recruiting-company/id6448920081" aria-label="Download on the App Store">
-            <img class="apple" src="badge-app-store.svg" alt="Download on the App Store">
+            <img class="apple" src="badge-app-store.svg" alt="Download on the App Store" width="144" height="48">
           </a>
           <a id="android-link" href="https://play.google.com/store/apps/details?id=co.ehs_recruiting_company" aria-label="Get it on Google Play">
-            <img class="play" src="badge-google-play.png" alt="Get it on Google Play">
+            <img class="play" src="badge-google-play.png" alt="Get it on Google Play" width="161" height="48">
           </a>
         </div>
       </div>
